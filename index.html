@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שיפואתר | שדרוג אתרים ב-$250</title>
+    <meta name="description" content="האתר שלך מאבד לך לקוחות. $250 ואנחנו מתקנים. סריקה, דוח, שיפוץ — 48 שעות.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --orange: #FF6B35;
+            --dark: #1a1a1a;
+            --light: #FFF8F0;
+            --gray: #666;
+        }
+        
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: var(--light);
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark);
+        }
+        
+        .logo span { color: var(--orange); }
+        
+        .cta-btn {
+            background: var(--orange);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+        
+        .cta-btn:hover { transform: scale(1.05); }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+        }
+        
+        .badge {
+            background: var(--dark);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .badge::before { content: "● "; color: #4CAF50; }
+        
+        h1 {
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        
+        h1 .strikethrough {
+            color: var(--orange);
+            text-decoration: line-through;
+            text-decoration-thickness: 4px;
+        }
+        
+        h1 .price {
+            color: var(--orange);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--orange);
+        }
+        
+        .stat-value.dark { color: var(--dark); }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* How it works */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title span {
+            color: var(--orange);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-top: 10px;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            background: var(--orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .step p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* What you get */
+        .features {
+            background: var(--dark);
+            color: white;
+            padding: 80px 20px;
+        }
+        
+        .features .section-title span { color: var(--orange); }
+        .features .section-title h2 { color: white; }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .feature {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .feature h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Pricing */
+        .pricing {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .price-card {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .price-tag {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--orange);
+        }
+        
+        .price-card h3 {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        
+        .price-features {
+            text-align: right;
+            margin: 30px 0;
+        }
+        
+        .price-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            list-style: none;
+        }
+        
+        .price-features li::before {
+            content: "✓ ";
+            color: var(--orange);
+            font-weight: bold;
+        }
+        
+        .big-cta {
+            width: 100%;
+            padding: 20px;
+            font-size: 20px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+        
+        .big-cta:hover { transform: scale(1.02); }
+        
+        /* Form */
+        .form-section {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+        
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+        }
+        
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--orange);
+            outline: none;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            header { padding: 15px 20px; }
+            .hero { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">שיפו<span>אתר</span>.</div>
+        <a href="#contact" class="cta-btn">שדרג עכשיו — $250</a>
+    </header>
+    
+    <section class="hero">
+        <div class="badge">מעל 200 עסקים שודרגו החודש</div>
+        <h1>
+            האתר שלך<br>
+            <span class="strikethrough">מאבד לך לקוחות</span><br>
+            <span class="price">$250</span> ואנחנו מתקנים.
+        </h1>
+        <p class="subtitle">סריקה, דוח, שיפוץ — 48 שעות. מהירות, SEO, מובייל, עיצוב. הכל.</p>
+        <div class="hero-buttons">
+            <a href="#pricing" class="btn-secondary">מה מקבלים?</a>
+            <a href="#examples" class="cta-btn">ראה לפני / אחרי ←</a>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-value dark">4.9 ★</div>
+            <div class="stat-label">ממוצע דירוג לקוחות</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">$250</div>
+            <div class="stat-label">מחיר אחיד. לא מפתיע.</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">312%+</div>
+            <div class="stat-label">ממוצע שיפור בציון גוגל</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value dark">48 שעות</div>
+            <div class="stat-label">דליברי מובטח</div>
+        </div>
+    </section>
+    
+    <section class="section" id="how">
+        <div class="section-title">
+            <span>איך זה עובד</span>
+            <h2>3 שלבים פשוטים</h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>אנחנו סורקים</h3>
+                <p>מקבלים ממך את כתובת האתר ותוך דקות יוצרים דוח מקיף: מהירות, SEO, מובייל, נגישות.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>אתה מאשר</h3>
+                <p>מקבל דוח עם 3 הבעיות הכי קריטיות ו-3 הזדמנויות. מחליט אם להמשיך.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>אנחנו משדרגים</h3>
+                <p>תוך 48 שעות האתר שלך מהיר, מותאם למובייל, ומדורג גבוה יותר בגוגל.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features" id="pricing">
+        <div class="section-title">
+            <span>מה מקבלים</span>
+            <h2>הכל כלול ב-$250</h2>
+        </div>
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div>
+                    <h4>אופטימיזציית מהירות</h4>
+                    <p>דחיסת תמונות, lazy loading, minification — האתר שלך יטען ב-2 שניות או פחות.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div>
+                    <h4>התאמה למובייל</h4>
+                    <p>70% מהגולשים מגיעים ממובייל. האתר שלך ייראה מושלם בכל מכשיר.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <div>
+                    <h4>שיפור SEO</h4>
+                    <p>Meta tags, structured data, sitemap — כל מה שגוגל צריך כדי לדרג אותך גבוה.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <div>
+                    <h4>עיצוב מודרני</h4>
+                    <p>ריענון חזותי שגורם ללקוחות להישאר ולהמיר.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <div>
+                    <h4>אבטחה ו-HTTPS</h4>
+                    <p>תעודת SSL, הגנה בסיסית — הלקוחות שלך ירגישו בטוחים.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div>
+                    <h4>דוח לפני/אחרי</h4>
+                    <p>מקבל דוח מפורט עם ציונים לפני ואחרי השדרוג.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing" id="examples">
+        <div class="price-card">
+            <div class="price-tag">$250</div>
+            <h3>חבילת שדרוג מלאה</h3>
+            <ul class="price-features">
+                <li>סריקה מלאה של האתר</li>
+                <li>דוח בעיות + הזדמנויות</li>
+                <li>אופטימיזציית מהירות</li>
+                <li>התאמה למובייל</li>
+                <li>שיפור SEO בסיסי</li>
+                <li>תיקון באגים קריטיים</li>
+                <li>דוח לפני/אחרי</li>
+                <li>דליברי תוך 48 שעות</li>
+            </ul>
+            <a href="#contact"><button class="big-cta">בואו נשדרג את האתר שלך →</button></a>
+        </div>
+    </section>
+    
+    <section class="form-section" id="contact">
+        <div class="form-container">
+            <h2>מוכן להתחיל?</h2>
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <label>שם מלא</label>
+                    <input type="text" name="name" required placeholder="ישראל ישראלי">
+                </div>
+                <div class="form-group">
+                    <label>טלפון</label>
+                    <input type="tel" name="phone" required placeholder="050-1234567">
+                </div>
+                <div class="form-group">
+                    <label>כתובת האתר</label>
+                    <input type="url" name="website" required placeholder="https://example.co.il">
+                </div>
+                <div class="form-group">
+                    <label>הערות (אופציונלי)</label>
+                    <textarea name="notes" rows="3" placeholder="משהו שחשוב לך שנדע?"></textarea>
+                </div>
+                <button type="submit" class="big-cta">שלח ונחזור אליך תוך שעה</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 שיפואתר. כל הזכויות שמורות.</p>
+    </footer>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
