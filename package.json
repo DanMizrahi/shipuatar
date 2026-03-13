@@ -1,0 +1,15 @@
+{
+  "name": "shipuatar",
+  "version": "1.0.0",
+  "description": "Website renovation service - automated lead generation and conversion",
+  "main": "generate-pdf.js",
+  "scripts": {
+    "generate-pdf": "node generate-pdf.js",
+    "test": "node generate-pdf.js --url=https://example.com --name='Test Business'"
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0"
+  },
+  "author": "Dan Mizrachi",
+  "license": "MIT"
+}
